@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5e7a">
+  <title>شات حمزة 💞 ميمي</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💞%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- ===== شاشة الدخول بكلمة السر ===== -->
+  <section id="loginScreen" class="screen">
+    <div class="card">
+      <div class="logo">💞</div>
+      <h1>شات حمزة وميمي</h1>
+      <p class="subtitle">اكتبي كلمة السر عشان تدخلي 💌</p>
+
+      <form id="loginForm" autocomplete="off">
+        <input type="password" id="passwordInput" placeholder="كلمة السر..." autocomplete="off">
+        <button type="submit" class="btn primary">دخول 💕</button>
+      </form>
+
+      <button type="button" class="link-btn" id="forgotLink">نسيت كلمة السر؟</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- ===== شاشة نسيت كلمة السر ===== -->
+  <section id="forgotScreen" class="screen hidden">
+    <div class="card">
+      <div class="logo">🔑</div>
+      <h1>استرجاع الدخول</h1>
+      <p class="subtitle">عشان نتأكد إنك أنت فعلاً، اكتبي عيد ميلادك وعيد ميلاده</p>
+
+      <form id="forgotForm" autocomplete="off">
+        <label class="field-label" for="hamzaBday">عيد ميلاد حمزة 🎂</label>
+        <input type="text" id="hamzaBday" placeholder="مثلاً 2/9/2011" autocomplete="off" inputmode="text">
+
+        <label class="field-label" for="mimiBday">عيد ميلاد ميمي 🎂</label>
+        <input type="text" id="mimiBday" placeholder="مثلاً 23/6/2011" autocomplete="off" inputmode="text">
+
+        <button type="submit" class="btn primary">تأكيد 💞</button>
+      </form>
+
+      <button type="button" class="link-btn" id="backToLogin">رجوع لكلمة السر</button>
+      <p id="forgotError" class="error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- ===== شاشة اختيار الاسم ===== -->
+  <section id="identityScreen" class="screen hidden">
+    <div class="card">
+      <div class="logo">💘</div>
+      <h1>مين أنت؟</h1>
+      <p class="subtitle">اختار اسمك عشان نعرف مين كتب كل رسالة</p>
+
+      <div class="identity-btns">
+        <button type="button" class="btn identity hamza" id="pickHamza">حمزة 💙</button>
+        <button type="button" class="btn identity mimi" id="pickMimi">ميمي 💗</button>
+      </div>
+
+      <button type="button" class="link-btn" id="logoutFromIdentity">تسجيل خروج</button>
+    </div>
+  </section>
+
+  <!-- ===== شاشة الشات ===== -->
+  <section id="chatScreen" class="screen hidden">
+    <div class="chat-wrap card">
+      <header class="chat-header">
+        <div class="chat-info">
+          <h2 id="chatTitle">شات حمزة 💞 ميمي</h2>
+          <span class="you-label" id="youLabel">أنت: —</span>
+        </div>
+        <button type="button" class="btn small" id="logoutBtn">خروج</button>
+      </header>
+
+      <div class="presence-bar">
+        <span class="pstatus off" id="hamzaStatus"><span class="dot"></span><span class="ptxt">حمزة غير متصل</span></span>
+        <span class="pstatus off" id="mimiStatus"><span class="dot"></span><span class="ptxt">ميمي غير متصل</span></span>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="emoji-row">
+        <button type="button" class="emoji-btn">💕</button>
+        <button type="button" class="emoji-btn">😘</button>
+        <button type="button" class="emoji-btn">❤️</button>
+        <button type="button" class="emoji-btn">🥰</button>
+        <button type="button" class="emoji-btn">😍</button>
+        <button type="button" class="emoji-btn">🌹</button>
+        <button type="button" class="emoji-btn">😊</button>
+        <button type="button" class="emoji-btn">💋</button>
+      </div>
+
+      <form id="chatForm" class="chat-form" autocomplete="off">
+        <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا... 💬" autocomplete="off" maxlength="1000">
+        <button type="submit" class="btn primary send">إرسال 💕</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== شاشة الإعداد (لو Firebase مش متظبط) ===== -->
+  <section id="setupNotice" class="screen hidden">
+    <div class="card">
+      <div class="logo">⚙️</div>
+      <h1>لسه خطوة واحدة!</h1>
+      <p class="subtitle">الموقع جاهز، بس محتاج تربطه بقاعدة بيانات Firebase المجانية.</p>
+      <ol class="setup-steps">
+        <li>اعمل مشروع مجاني على <b>Firebase</b>.</li>
+        <li>افتح ملف <code>firebase-config.js</code> والصق فيه مفاتيح مشروعك.</li>
+        <li>فعّل <b>Realtime Database</b> وحط القواعد اللي في ملف <code>database.rules.json</code>.</li>
+      </ol>
+      <p class="note">كل التفاصيل خطوة بخطوة موجودة في ملف <code>README.md</code> 📄</p>
+    </div>
+  </section>
+
+  <!-- مكتبات Firebase (مجانية) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <!-- إعداداتك الخاصة -->
+  <script src="firebase-config.js"></script>
+  <!-- منطق الموقع -->
+  <script src="app.js"></script>
+</body>
+</html>
