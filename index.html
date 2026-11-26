@@ -22,7 +22,10 @@
       <p class="subtitle">اكتبي كلمة السر عشان تدخلي 💌</p>
 
       <form id="loginForm" autocomplete="off">
-        <input type="password" id="passwordInput" placeholder="كلمة السر..." autocomplete="off">
+        <div class="password-wrap">
+          <input type="password" id="passwordInput" placeholder="كلمة السر..." autocomplete="off">
+          <button type="button" class="toggle-pass" id="togglePass" aria-label="إظهار كلمة السر" title="إظهار / إخفاء كلمة السر">👁️</button>
+        </div>
         <button type="submit" class="btn primary">دخول 💕</button>
       </form>
 
@@ -40,10 +43,10 @@
 
       <form id="forgotForm" autocomplete="off">
         <label class="field-label" for="hamzaBday">عيد ميلاد حمزة 🎂</label>
-        <input type="text" id="hamzaBday" placeholder="مثلاً 2/9/2011" autocomplete="off" inputmode="text">
+        <input type="date" id="hamzaBday" autocomplete="off">
 
         <label class="field-label" for="mimiBday">عيد ميلاد ميمي 🎂</label>
-        <input type="text" id="mimiBday" placeholder="مثلاً 23/6/2011" autocomplete="off" inputmode="text">
+        <input type="date" id="mimiBday" autocomplete="off">
 
         <button type="submit" class="btn primary">تأكيد 💞</button>
       </form>

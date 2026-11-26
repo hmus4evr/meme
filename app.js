@@ -5,7 +5,7 @@
 //  (تقدر تغيّرها من هنا لو حبيت)
 // ============================================================
 const PASSWORDS = ["احب ميمي", "اعشق ميمي", "23/6/2011", "2/9/2011", "كيف افسي"];
-const BIRTHDAYS = ["2/9/2011", "23/6/2011"]; // حمزة ثم ميمي
+const BIRTHDAYS = ["2011-09-02", "2011-06-23"]; // حمزة ثم ميمي (صيغة YYYY-MM-DD)
 
 // ============================================================
 //  دوال تطبيع النصوص (عشان تقبل صيغ مختلفة للتاريخ والأرقام)
@@ -27,7 +27,7 @@ function normDate(s) {
 }
 
 const PASS_SET = new Set(PASSWORDS.map(normDate));
-const BDAY_SET = new Set(BIRTHDAYS.map(normDate));
+const BDAY_SET = new Set(BIRTHDAYS);
 
 // ============================================================
 //  عناصر الصفحة
@@ -184,14 +184,22 @@ $("loginForm").addEventListener("submit", e => {
   }
 });
 
+// إظهار / إخفاء كلمة السر
+$("togglePass").addEventListener("click", () => {
+  const inp = $("passwordInput");
+  const showing = inp.type === "password";
+  inp.type = showing ? "text" : "password";
+  $("togglePass").textContent = showing ? "🙈" : "👁️";
+});
+
 // نسيت كلمة السر
 $("forgotLink").addEventListener("click", () => show("forgotScreen"));
 $("backToLogin").addEventListener("click", goLogin);
 
 $("forgotForm").addEventListener("submit", e => {
   e.preventDefault();
-  const h = normDate($("hamzaBday").value);
-  const m = normDate($("mimiBday").value);
+  const h = $("hamzaBday").value;
+  const m = $("mimiBday").value;
   $("forgotError").textContent = "";
 
   const ok = BDAY_SET.has(h) && BDAY_SET.has(m) && h !== m;

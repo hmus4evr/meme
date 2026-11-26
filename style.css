@@ -107,6 +107,25 @@ input:focus {
   box-shadow: 0 0 0 4px rgba(255, 94, 122, 0.15);
 }
 
+/* ===== حقل كلمة السر مع زر الإظهار ===== */
+.password-wrap { position: relative; }
+.password-wrap input { width: 100%; padding-left: 52px; }
+.toggle-pass {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.toggle-pass:hover { opacity: 1; transform: translateY(-50%) scale(1.15); }
+
 .field-label {
   text-align: right;
   font-size: 13px;
