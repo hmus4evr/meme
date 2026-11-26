@@ -262,20 +262,77 @@ function makeHearts() {
 }
 
 // ============================================================
-//  الأغنية (Harvey — Her's) + لوحة الكلمات
+//  الأغنية (Harvey — Her's) + كلمات متحركة متزامنة
 // ============================================================
 const SONG_URL = "Harvey.mp3";
-const SONG_START_AT = 57; // ثانية بداية الجزء المشهور (الكورس) — عدّلها لو عايز مكان تاني
+const SONG_START_AT = 57.82; // ثانية بداية الجزء المشهور (الكورس)
+
+// كلمات الأغنية مع توقيت كل سطر بالثواني (متزامنة مع الأغنية)
+const LYRICS = [
+  { t: 31.84, text: "Some people think I'm acting worse for wear" },
+  { t: 35.18, text: "Suffice to say this is a quaint affair" },
+  { t: 38.24, text: "But no one really knows me like Harvey" },
+  { t: 41.61, text: "And once you've met him I'm sure you'll agree" },
+  { t: 45.07, text: "(Yeah I get it)" },
+  { t: 46.72, text: "(You wanna know)" },
+  { t: 48.42, text: "(Who he is)" },
+  { t: 50.14, text: "(Where we go)" },
+  { t: 51.86, text: "(Yeah I get it)" },
+  { t: 53.47, text: "(You wanna see)" },
+  { t: 55.29, text: "(What it is)" },
+  { t: 56.88, text: "(Him and me)" },
+  { t: 57.82, text: "Harvey" },
+  { t: 59.32, text: "Nobody knows what I see" },
+  { t: 62.68, text: "Nobody knows I'm waiting" },
+  { t: 65.98, text: "Waiting for you to call" },
+  { t: 71.10, text: "Harvey" },
+  { t: 72.80, text: "Nobody knows what I see" },
+  { t: 76.16, text: "Everyone thinks I'm crazy" },
+  { t: 79.53, text: "Crazy for you, oh boy" },
+  { t: 85.36, text: "Barked at the moon amid an empty street" },
+  { t: 88.82, text: "We felt the remnants of the evening heat" },
+  { t: 92.25, text: "Said Harvey let me be the one to say" },
+  { t: 95.65, text: "I wouldn't dream this any other way" },
+  { t: 99.08, text: "(Yeah I get it)" },
+  { t: 100.77, text: "(You wanna know)" },
+  { t: 102.66, text: "(Who he is)" },
+  { t: 104.27, text: "(Where we go)" },
+  { t: 106.06, text: "(Yeah I get it)" },
+  { t: 107.72, text: "(You wanna see)" },
+  { t: 109.31, text: "(What it is)" },
+  { t: 110.95, text: "(Him and me)" },
+  { t: 111.84, text: "Harvey" },
+  { t: 113.38, text: "Nobody knows what I see" },
+  { t: 116.55, text: "Nobody knows I'm waiting" },
+  { t: 120.09, text: "Waiting for you to call" },
+  { t: 125.12, text: "Harvey" },
+  { t: 126.98, text: "Nobody knows what I see" },
+  { t: 130.14, text: "Everyone thinks I'm crazy" },
+  { t: 133.68, text: "Crazy for you, oh boy" },
+  { t: 152.55, text: "Harvey" },
+  { t: 154.13, text: "Nobody knows what I see" },
+  { t: 157.37, text: "Everyone thinks I'm crazy" },
+  { t: 160.68, text: "Crazy for you, oh boy" },
+  { t: 165.85, text: "Harvey" },
+  { t: 167.56, text: "Nobody knows what I see" },
+  { t: 170.86, text: "Nobody knows I'm waiting" },
+  { t: 174.25, text: "Waiting for you to call" },
+  { t: 179.36, text: "Harvey" },
+  { t: 181.02, text: "Nobody knows what I see" },
+  { t: 184.29, text: "Everyone thinks I'm crazy" },
+  { t: 187.63, text: "Crazy for you, oh boy" }
+];
 
 const audio = new Audio(SONG_URL);
 audio.preload = "metadata";
 
 const musicBtn = $("musicBtn");
-const lyricsBtn = $("lyricsBtn");
-const lyricsPanel = $("lyricsPanel");
-const lyricsClose = $("lyricsClose");
+const overlay = $("lyricsOverlay");
+const lyricCur = $("lyricCur");
+const lyricNext = $("lyricNext");
 
 let firstPlay = true;
+let curIdx = -1;
 
 function jumpToFamous() {
   try { audio.currentTime = SONG_START_AT; } catch (e) {}
@@ -284,6 +341,36 @@ function jumpToFamous() {
 function setMusicButton(on) {
   musicBtn.classList.toggle("playing", on);
   musicBtn.textContent = on ? "⏸️" : "🎵";
+}
+
+function showOverlay(show) {
+  overlay.classList.toggle("visible", show);
+  overlay.setAttribute("aria-hidden", String(!show));
+}
+
+function lyricIndexAt(time) {
+  let idx = -1;
+  for (let i = 0; i < LYRICS.length; i++) {
+    if (time >= LYRICS[i].t) idx = i; else break;
+  }
+  return idx;
+}
+
+function updateLyrics() {
+  const idx = lyricIndexAt(audio.currentTime);
+  if (idx === curIdx) return;
+  curIdx = idx;
+  if (idx < 0) {
+    lyricCur.textContent = "";
+    lyricNext.textContent = "";
+    return;
+  }
+  lyricCur.textContent = LYRICS[idx].text;
+  lyricNext.textContent = (idx + 1 < LYRICS.length) ? LYRICS[idx + 1].text : "";
+  // إعادة تشغيل الأنيميشن
+  lyricCur.classList.remove("animate");
+  void lyricCur.offsetWidth;
+  lyricCur.classList.add("animate");
 }
 
 musicBtn.addEventListener("click", () => {
@@ -302,15 +389,23 @@ musicBtn.addEventListener("click", () => {
   audio.play().catch(() => {});
 });
 
-audio.addEventListener("play", () => setMusicButton(true));
-audio.addEventListener("pause", () => setMusicButton(false));
+audio.addEventListener("play", () => {
+  setMusicButton(true);
+  showOverlay(true);
+  updateLyrics();
+});
 
-function toggleLyrics() {
-  const open = lyricsPanel.classList.toggle("open");
-  lyricsPanel.setAttribute("aria-hidden", String(!open));
-}
-lyricsBtn.addEventListener("click", toggleLyrics);
-lyricsClose.addEventListener("click", toggleLyrics);
+audio.addEventListener("pause", () => {
+  setMusicButton(false);
+  showOverlay(false);
+});
+
+audio.addEventListener("timeupdate", updateLyrics);
+
+audio.addEventListener("ended", () => {
+  setMusicButton(false);
+  showOverlay(false);
+});
 
 // ============================================================
 //  البدء

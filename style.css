@@ -378,7 +378,6 @@ code {
   transition: transform 0.15s, box-shadow 0.2s;
 }
 .float-btn.music { background: linear-gradient(135deg, #ff5e7a, #ff3d5e); }
-.float-btn.lyrics { background: linear-gradient(135deg, #b388eb, #7c5cbf); }
 .float-btn:hover { transform: scale(1.08); }
 .float-btn.playing { animation: musicPulse 1.3s ease-in-out infinite; }
 @keyframes musicPulse {
@@ -386,81 +385,53 @@ code {
   50% { box-shadow: 0 0 0 14px rgba(255, 61, 94, 0); }
 }
 
-/* ===== لوحة كلمات الأغنية ===== */
-.lyrics-panel {
+/* ===== كلمات الأغنية المتحركة (تظهر مع التشغيل) ===== */
+.lyrics-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: min(350px, 88vw);
-  z-index: 50;
-  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,236,241,0.97));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 6px 0 30px rgba(0, 0, 0, 0.16);
-  transform: translateX(-105%);
-  transition: transform 0.35s ease;
-  display: flex;
-  flex-direction: column;
-  border-radius: 0 22px 22px 0;
-}
-.lyrics-panel.open { transform: translateX(0); }
-.lyrics-head {
+  inset: 0;
+  z-index: 45;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 18px 18px 14px;
-  border-bottom: 1px solid rgba(255, 94, 122, 0.22);
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
-.lyrics-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
-.lyrics-head h3 span { color: var(--muted); font-weight: 600; font-size: 14px; }
-.lyrics-close {
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  color: var(--muted);
-  transition: transform 0.2s, color 0.2s;
+.lyrics-overlay.visible { opacity: 1; }
+.lyrics-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(40, 15, 25, 0.28) 0%, rgba(40, 15, 25, 0) 62%);
 }
-.lyrics-close:hover { transform: rotate(90deg); color: var(--pink-dark); }
-.lyrics-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 16px 20px 28px;
+.lyric-lines {
+  position: relative;
   text-align: center;
+  max-width: 92vw;
 }
-.lyric-section { margin-bottom: 20px; }
-.lyric-tag {
-  display: inline-block;
-  font-size: 11.5px;
+.lyric-cur {
+  font-size: clamp(28px, 5.5vw, 46px);
   font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #b07aa6;
-  background: rgba(176, 122, 166, 0.14);
-  padding: 3px 12px;
-  border-radius: 999px;
-  margin-bottom: 9px;
+  color: #fff;
+  line-height: 1.5;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 46px rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5px;
 }
-.lyric-section p {
-  font-size: 15px;
-  line-height: 1.95;
-  color: var(--text);
-  margin: 0;
+.lyric-cur.animate {
+  animation: lyricIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.lyric-section.small p {
-  font-size: 12.5px;
-  color: #b39aa8;
-  line-height: 1.75;
+@keyframes lyricIn {
+  0% { opacity: 0; transform: translateY(30px) scale(0.92); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
-.lyric-section.chorus .lyric-tag {
-  color: #e0406a;
-  background: rgba(255, 94, 122, 0.15);
-}
-.lyric-section.chorus p {
-  font-weight: 700;
-  color: #e0406a;
-  font-size: 16.5px;
+.lyric-next {
+  position: relative;
+  margin-top: 16px;
+  font-size: clamp(16px, 2.6vw, 21px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
 }
 
 /* إتاحة مساحة لزرّي الموسيقى على الموبايل */

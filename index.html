@@ -126,92 +126,15 @@
   <!-- ===== أزرار عائمة على الجنب (موسيقى + كلمات) ===== -->
   <div class="side-controls">
     <button type="button" class="float-btn music" id="musicBtn" title="تشغيل / إيقاف الأغنية" aria-label="تشغيل / إيقاف الأغنية">🎵</button>
-    <button type="button" class="float-btn lyrics" id="lyricsBtn" title="كلمات الأغنية" aria-label="كلمات الأغنية">📜</button>
   </div>
 
-  <!-- ===== لوحة كلمات الأغنية ===== -->
-  <aside id="lyricsPanel" class="lyrics-panel" aria-hidden="true">
-    <div class="lyrics-head">
-      <h3>🎶 Harvey <span>— Her's</span></h3>
-      <button type="button" class="lyrics-close" id="lyricsClose" aria-label="إغلاق">✕</button>
+  <!-- ===== كلمات الأغنية المتحركة (تظهر تلقائياً مع التشغيل) ===== -->
+  <div id="lyricsOverlay" class="lyrics-overlay" aria-hidden="true">
+    <div class="lyric-lines">
+      <div class="lyric-cur" id="lyricCur"></div>
+      <div class="lyric-next" id="lyricNext"></div>
     </div>
-    <div class="lyrics-body">
-      <div class="lyric-section">
-        <span class="lyric-tag">Verse 1</span>
-        <p>Some people think I'm acting worse for wear</p>
-        <p>Suffice to say this is a quaint affair</p>
-        <p>But no one really knows me like Harvey</p>
-        <p>And once you've met him I'm sure you'll agree</p>
-      </div>
-      <div class="lyric-section small">
-        <p>(Yeah I get it)</p>
-        <p>(You wanna know)</p>
-        <p>(Who he is)</p>
-        <p>(Where we go)</p>
-        <p>(Yeah I get it)</p>
-        <p>(You wanna see)</p>
-        <p>(What it is)</p>
-        <p>(Him and me)</p>
-      </div>
-      <div class="lyric-section chorus">
-        <span class="lyric-tag">Chorus ⭐</span>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Nobody knows I'm waiting</p>
-        <p>Waiting for you to call</p>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Everyone thinks I'm crazy</p>
-        <p>Crazy for you, oh boy</p>
-      </div>
-      <div class="lyric-section">
-        <span class="lyric-tag">Verse 2</span>
-        <p>Barked at the moon amid an empty street</p>
-        <p>We felt the remnants of the evening heat</p>
-        <p>Said "Harvey let me be the one to say"</p>
-        <p>"I wouldn't dream this any other way"</p>
-      </div>
-      <div class="lyric-section small">
-        <p>(Yeah I get it)</p>
-        <p>(You wanna know)</p>
-        <p>(Who he is)</p>
-        <p>(Where we go)</p>
-        <p>(Yeah I get it)</p>
-        <p>(You wanna see)</p>
-        <p>(What it is)</p>
-        <p>(Him and me)</p>
-      </div>
-      <div class="lyric-section chorus">
-        <span class="lyric-tag">Chorus ⭐</span>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Nobody knows I'm waiting</p>
-        <p>Waiting for you to call</p>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Everyone thinks I'm crazy</p>
-        <p>Crazy for you, oh boy</p>
-      </div>
-      <div class="lyric-section chorus">
-        <span class="lyric-tag">Bridge</span>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Everyone thinks I'm crazy</p>
-        <p>Crazy for you, oh boy</p>
-      </div>
-      <div class="lyric-section chorus">
-        <span class="lyric-tag">Chorus ⭐</span>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Nobody knows I'm waiting</p>
-        <p>Waiting for you to call</p>
-        <p>Harvey</p>
-        <p>Nobody knows what I see</p>
-        <p>Everyone thinks I'm crazy</p>
-        <p>Crazy for you, oh boy</p>
-      </div>
-    </div>
-  </aside>
+  </div>
 
   <!-- مكتبات Firebase (مجانية) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
