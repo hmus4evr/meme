@@ -1,5 +1,5 @@
 // ✅ تم ضبط الإعدادات لمشروع "to-my-love-23"
-const FIREBASE_CONFIG = {
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyA2sYlwxeMQie0nSbSWfyRgMw6KZrPEsHI",
   authDomain: "to-my-love-23.firebaseapp.com",
   databaseURL: "https://to-my-love-23-default-rtdb.firebaseio.com",
