@@ -353,3 +353,117 @@ code {
   .chat-form { padding: 10px 14px 12px; }
   .messages { padding: 14px 14px 6px; }
 }
+
+/* ===== أزرار عائمة على الجنب (موسيقى + كلمات) ===== */
+.side-controls {
+  position: fixed;
+  bottom: 16px;
+  right: 14px;
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+}
+.float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  font-size: 21px;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.float-btn.music { background: linear-gradient(135deg, #ff5e7a, #ff3d5e); }
+.float-btn.lyrics { background: linear-gradient(135deg, #b388eb, #7c5cbf); }
+.float-btn:hover { transform: scale(1.08); }
+.float-btn.playing { animation: musicPulse 1.3s ease-in-out infinite; }
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 61, 94, 0.55); }
+  50% { box-shadow: 0 0 0 14px rgba(255, 61, 94, 0); }
+}
+
+/* ===== لوحة كلمات الأغنية ===== */
+.lyrics-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: min(350px, 88vw);
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,236,241,0.97));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 6px 0 30px rgba(0, 0, 0, 0.16);
+  transform: translateX(-105%);
+  transition: transform 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 22px 22px 0;
+}
+.lyrics-panel.open { transform: translateX(0); }
+.lyrics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid rgba(255, 94, 122, 0.22);
+}
+.lyrics-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
+.lyrics-head h3 span { color: var(--muted); font-weight: 600; font-size: 14px; }
+.lyrics-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: transform 0.2s, color 0.2s;
+}
+.lyrics-close:hover { transform: rotate(90deg); color: var(--pink-dark); }
+.lyrics-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 28px;
+  text-align: center;
+}
+.lyric-section { margin-bottom: 20px; }
+.lyric-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #b07aa6;
+  background: rgba(176, 122, 166, 0.14);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 9px;
+}
+.lyric-section p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--text);
+  margin: 0;
+}
+.lyric-section.small p {
+  font-size: 12.5px;
+  color: #b39aa8;
+  line-height: 1.75;
+}
+.lyric-section.chorus .lyric-tag {
+  color: #e0406a;
+  background: rgba(255, 94, 122, 0.15);
+}
+.lyric-section.chorus p {
+  font-weight: 700;
+  color: #e0406a;
+  font-size: 16.5px;
+}
+
+/* إتاحة مساحة لزرّي الموسيقى على الموبايل */
+@media (max-width: 520px) {
+  .chat-form { padding-right: 112px; }
+}

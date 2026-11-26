@@ -262,6 +262,57 @@ function makeHearts() {
 }
 
 // ============================================================
+//  الأغنية (Harvey — Her's) + لوحة الكلمات
+// ============================================================
+const SONG_URL = "Harvey.mp3";
+const SONG_START_AT = 57; // ثانية بداية الجزء المشهور (الكورس) — عدّلها لو عايز مكان تاني
+
+const audio = new Audio(SONG_URL);
+audio.preload = "metadata";
+
+const musicBtn = $("musicBtn");
+const lyricsBtn = $("lyricsBtn");
+const lyricsPanel = $("lyricsPanel");
+const lyricsClose = $("lyricsClose");
+
+let firstPlay = true;
+
+function jumpToFamous() {
+  try { audio.currentTime = SONG_START_AT; } catch (e) {}
+}
+
+function setMusicButton(on) {
+  musicBtn.classList.toggle("playing", on);
+  musicBtn.textContent = on ? "⏸️" : "🎵";
+}
+
+musicBtn.addEventListener("click", () => {
+  if (!audio.paused) {
+    audio.pause();
+    return;
+  }
+  if (firstPlay) {
+    firstPlay = false;
+    if (audio.readyState >= 1) {
+      jumpToFamous();
+    } else {
+      audio.addEventListener("loadedmetadata", jumpToFamous, { once: true });
+    }
+  }
+  audio.play().catch(() => {});
+});
+
+audio.addEventListener("play", () => setMusicButton(true));
+audio.addEventListener("pause", () => setMusicButton(false));
+
+function toggleLyrics() {
+  const open = lyricsPanel.classList.toggle("open");
+  lyricsPanel.setAttribute("aria-hidden", String(!open));
+}
+lyricsBtn.addEventListener("click", toggleLyrics);
+lyricsClose.addEventListener("click", toggleLyrics);
+
+// ============================================================
 //  البدء
 // ============================================================
 makeHearts();
